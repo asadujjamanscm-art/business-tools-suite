@@ -60,7 +60,8 @@ function seedInitialRoster(){
  }
 }
 function agentLabel(a){return a?(a.name&&a.name.trim()?a.name:a.mobile):'Unknown'}
-\nfunction dso(){return db.dsos.find(x=>x.id===db.activeDsoId)||db.dsos[0]}
+
+function dso(){return db.dsos.find(x=>x.id===db.activeDsoId)||db.dsos[0]}
 function agents(){return db.agents.filter(x=>x.dsoId===db.activeDsoId)}
 function txs(){return db.transactions.filter(x=>x.dsoId===db.activeDsoId)}
 function cols(){return db.collections.filter(x=>x.dsoId===db.activeDsoId)}
