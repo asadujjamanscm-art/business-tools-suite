@@ -118,6 +118,22 @@ window.addEventListener("popstate", () => {
   if (document.getElementById("appView").style.display !== "none") goHome();
 });
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load",async()=>{
+    const hadController=!!navigator.serviceWorker.controller;
+    if(hadController){
+      navigator.serviceWorker.addEventListener("controllerchange",()=>{
+        if(!window.__pwaUpdateReloaded){window.__pwaUpdateReloaded=true;window.location.reload();}
+      });
+    }
+    try{
+      const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
+      await registration.update();
+      if(registration.waiting)registration.waiting.postMessage({type:"SKIP_WAITING"});
+    }catch(error){}
+  });
+}
+</script>
 </body>
 </html>
